@@ -22,6 +22,7 @@ jobs:
         with:
           name: source
           path: gdctl-gui-*.tar.gz
+          if-no-files-found: error
 
   rpm:
     name: RPM
@@ -34,10 +35,15 @@ jobs:
           dnf install -y rpm-build git make rust cargo gtk4-devel \
             libadwaita-devel pkg-config desktop-file-utils appstream
       - run: make rpm
+      # Only the installable package: debuginfo belongs in a distro repo, not a
+      # release download. Copying it into the workspace also keeps the upload
+      # path and the publish glob below independent of rpmbuild's layout.
+      - run: cp rpmbuild/RPMS/*/gdctl-gui-[0-9]*.rpm .
       - uses: actions/upload-artifact@v4
         with:
           name: rpm
-          path: rpmbuild/RPMS/**/*.rpm
+          path: '*.rpm'
+          if-no-files-found: error
 
   deb:
     name: Debian package
@@ -55,6 +61,7 @@ jobs:
         with:
           name: deb
           path: '*.deb'
+          if-no-files-found: error
 
   appimage:
     name: AppImage
@@ -73,6 +80,7 @@ jobs:
         with:
           name: appimage
           path: '*.AppImage'
+          if-no-files-found: error
 
   publish:
     name: Publish

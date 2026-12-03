@@ -18,6 +18,8 @@ BuildRequires:  desktop-file-utils
 BuildRequires:  appstream
 BuildRequires:  make
 
+Requires:       /usr/bin/gdctl
+
 %description
 A display manager for the GNOME compositor. Layouts are edited on a canvas and
 applied with gdctl, the tool that ships with mutter: shared and standalone
@@ -40,8 +42,8 @@ appstreamcli validate --no-net data/metainfo/%{app_id}.xml
 make install DESTDIR=%{buildroot} PREFIX=%{_prefix}
 
 %files
-%license LICENSE
-%doc README.md
+%license %{_defaultdocdir}/%{name}/LICENSE
+%doc %{_defaultdocdir}/%{name}/README.md
 %{_bindir}/%{name}
 %{_datadir}/applications/%{app_id}.desktop
 %{_datadir}/icons/hicolor/scalable/apps/%{app_id}.svg

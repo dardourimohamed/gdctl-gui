@@ -55,7 +55,8 @@ $(NAME)-$(VERSION).tar.gz: metainfo
 	else \
 	  mkdir -p $(NAME)-$(VERSION); \
 	  tar -cf - --exclude=./target --exclude=./rpmbuild --exclude=./.omp \
-	      --exclude=./$(NAME)-$(VERSION) . | tar -xf - -C $(NAME)-$(VERSION); \
+	      --exclude=./$(NAME)-$(VERSION) --exclude=./$(NAME)-$(VERSION).tar.gz \
+	      . | tar -xf - -C $(NAME)-$(VERSION); \
 	fi
 	cp -r data/metainfo $(NAME)-$(VERSION)/data/
 	tar -czf $@ $(NAME)-$(VERSION)

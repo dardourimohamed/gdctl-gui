@@ -50,6 +50,7 @@ jobs:
         with:
           name: rpm
           path: rpmbuild/RPMS/**/*.rpm
+          if-no-files-found: error
 
   deb:
     name: Debian package
@@ -68,3 +69,4 @@ jobs:
         with:
           name: deb
           path: '*.deb'
+          if-no-files-found: error
