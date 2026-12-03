@@ -4,7 +4,7 @@
 # fills AppDir with the binary, icon, desktop entry and metainfo file, and
 # exports VERSION, which the recipe below reads. The AppImage carries the
 # toolkit; the compositor's own gdctl comes from the host, so the host needs
-# mutter 51 or newer.
+# mutter 50 or newer.
 version: 1
 
 AppDir:

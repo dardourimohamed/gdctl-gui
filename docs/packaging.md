@@ -17,10 +17,10 @@ At build time: Rust ≥ 1.77 with `rustfmt` and `clippy` (only for the gate),
 `desktop-file-utils`, and `libappstream-glib` or `appstream` for the metadata
 checks.
 At run time it needs the same shared libraries, and a session whose compositor
-provides `gdctl` and `org.gnome.Mutter.DisplayConfig` — mutter 51 or newer, i.e.
-GNOME 51. Fedora 44 and later have it. Debian ships it in `forky` and later; on
-older releases the program builds and runs, but there is no `gdctl` to drive
-until mutter is updated.
+provides `gdctl` and `org.gnome.Mutter.DisplayConfig` — mutter 50 or newer, i.e.
+GNOME 50; Fedora 44 ships mutter 50.x, which has it. Debian ships it in `forky`
+and later; on older releases the program builds and runs, but there is no
+`gdctl` to drive until mutter is updated.
 
 The AppImage carries GTK and libadwaita; it does not carry `gdctl`, because that
 tool belongs to the running compositor and must match it.

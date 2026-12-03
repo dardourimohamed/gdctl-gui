@@ -19,7 +19,7 @@ Vcs-Git: https://github.com/dardourimohamed/gdctl-gui.git
 Package: gdctl-gui
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}
-Recommends: mutter (>= 51)
+Recommends: mutter (>= 50~)
 Description: display settings for the GNOME compositor, driving gdctl
  A display manager for the GNOME compositor. Layouts are edited on a canvas and
  applied with gdctl, the tool that ships with mutter: shared and standalone

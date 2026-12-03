@@ -40,7 +40,7 @@ tool never hides what it will do.
 
 | | minimum |
 | --- | --- |
-| Session | GNOME with mutter 51 or newer (`gdctl`, `org.gnome.Mutter.DisplayConfig`) |
+| Session | GNOME with mutter 50 or newer (`gdctl`, `org.gnome.Mutter.DisplayConfig`) |
 | GTK | 4.12 |
 | libadwaita | 1.5 |
 | Rust (to build) | 1.77 |
@@ -70,7 +70,7 @@ chmod +x gdctl-gui-0.1.0-x86_64.AppImage
 ```
 
 The AppImage bundles the toolkit but not `gdctl`: the tool has to come from the
-running compositor's own package, so install mutter 51 or newer on the host.
+running compositor's own package, so install mutter 50 or newer on the host.
 
 ## Build
 
