@@ -3,7 +3,9 @@
   <id>io.github.dardourimohamed.GdctlGui</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
-  <developer_name>Mohamed Dardour</developer_name>
+  <developer id="io.github.dardourimohamed">
+    <name>Mohamed Dardour</name>
+  </developer>
   <content_rating type="oars-1.1" />
   <name>Monitor Layouts</name>
   <summary>Arrange monitors, mirrors, scales and refresh rates</summary>
