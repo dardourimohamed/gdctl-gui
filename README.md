@@ -1,5 +1,8 @@
 # gdctl-gui
 
+[![CI](https://github.com/dardourimohamed/gdctl-gui/actions/workflows/ci.yml/badge.svg)](https://github.com/dardourimohamed/gdctl-gui/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/dardourimohamed/gdctl-gui)](https://github.com/dardourimohamed/gdctl-gui/releases/latest)
+
 Display settings for the GNOME compositor, on top of `gdctl` — the display tool
 that ships with mutter — with a canvas you can drag monitors around.
 
@@ -49,6 +52,8 @@ Wayland and X11 sessions both work; an X11 session is told it cannot mix scale
 factors, because it cannot.
 
 ## Install
+
+All three packages are on the [latest release](https://github.com/dardourimohamed/gdctl-gui/releases/latest).
 
 **Fedora**
 

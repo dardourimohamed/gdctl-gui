@@ -29,6 +29,12 @@
   </keywords>
   <url type="homepage">https://github.com/dardourimohamed/gdctl-gui</url>
   <url type="bugtracker">https://github.com/dardourimohamed/gdctl-gui/issues</url>
+  <screenshots>
+    <screenshot type="default">
+      <image type="source" width="2070" height="790">https://raw.githubusercontent.com/dardourimohamed/gdctl-gui/main/docs/screenshots/layout.png</image>
+      <caption>The monitor cards on the canvas, with the selected monitor's settings</caption>
+    </screenshot>
+  </screenshots>
   <launchable type="desktop-id">io.github.dardourimohamed.GdctlGui.desktop</launchable>
   <releases>
     <release version="@VERSION@" date="@DATE@">
