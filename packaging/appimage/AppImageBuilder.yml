@@ -1,44 +1,40 @@
-# AppImage recipe for appimage-builder (https://appimage-builder.readthedocs.io).
+# AppImage recipe for appimage-builder 1.x (https://appimage-builder.readthedocs.io).
 #
-# Run from the repository root with packaging/appimage/build.sh, which builds
-# the binary and the metainfo file first. The AppImage carries the toolkit; the
-# compositor's own gdctl comes from the host, so the host needs mutter 51 or
-# newer.
+# Run from the repository root with packaging/appimage/build.sh: that script
+# fills AppDir with the binary, icon, desktop entry and metainfo file, and
+# exports VERSION, which the recipe below reads. The AppImage carries the
+# toolkit; the compositor's own gdctl comes from the host, so the host needs
+# mutter 51 or newer.
 version: 1
 
 AppDir:
   path: ./AppDir
 
-  info:
+  app_info:
+    id: io.github.dardourimohamed.GdctlGui
     name: gdctl-gui
     icon: io.github.dardourimohamed.GdctlGui
-    desktop: usr/share/applications/io.github.dardourimohamed.GdctlGui.desktop
+    version: ${VERSION}
+    exec: usr/bin/gdctl-gui
 
+  # Everything GTK needs at runtime, and nothing that would fight the host's
+  # session manager or settings daemon.
   files:
-    files:
-      usr/bin/gdctl-gui: ../../target/release/gdctl-gui
-      usr/share/applications/io.github.dardourimohamed.GdctlGui.desktop: ../../data/io.github.dardourimohamed.GdctlGui.desktop
-      usr/share/icons/hicolor/scalable/apps/io.github.dardourimohamed.GdctlGui.svg: ../../data/icons/io.github.dardourimohamed.GdctlGui.svg
-      usr/share/metainfo/io.github.dardourimohamed.GdctlGui.metainfo.xml: ../../data/metainfo/io.github.dardourimohamed.GdctlGui.xml
-
-    # Everything GTK needs at runtime, and nothing that would fight the host's
-    # session manager or settings daemon.
-    runtime:
-      include:
-        - usr/lib/x86_64-linux-gnu/libgtk-4.so.1*
-        - usr/lib/x86_64-linux-gnu/libadwaita-1.so.1*
-        - usr/lib/x86_64-linux-gnu/gtk-4.0/**
-        - usr/lib/x86_64-linux-gnu/libgraphene-1.0.so.0*
-        - usr/share/gtk-4.0/**
-        - usr/share/glib-2.0/schemas/**
-        - usr/share/icons/Adwaita/**
-        - usr/share/icons/hicolor/index.theme
-      exclude:
-        - usr/share/doc/**
-        - usr/share/man/**
-        - usr/share/locale/**
-        - usr/share/gnome-shell/**
-        - usr/lib/systemd/**
+    include:
+      - usr/lib/x86_64-linux-gnu/libgtk-4.so.1*
+      - usr/lib/x86_64-linux-gnu/libadwaita-1.so.1*
+      - usr/lib/x86_64-linux-gnu/gtk-4.0/**
+      - usr/lib/x86_64-linux-gnu/libgraphene-1.0.so.0*
+      - usr/share/gtk-4.0/**
+      - usr/share/glib-2.0/schemas/**
+      - usr/share/icons/Adwaita/**
+      - usr/share/icons/hicolor/index.theme
+    exclude:
+      - usr/share/doc/**
+      - usr/share/man/**
+      - usr/share/locale/**
+      - usr/share/gnome-shell/**
+      - usr/lib/systemd/**
 
   apt:
     arch: amd64
@@ -60,11 +56,13 @@ AppDir:
       - gsettings-ubuntu-schemas
       - systemd
 
-env:
-  # No dconf inside the image: settings live in the app's own JSON files.
-  GSETTINGS_BACKEND: memory
+  runtime:
+    env:
+      # No dconf inside the image: settings live in the app's own JSON files.
+      GSETTINGS_BACKEND: memory
 
 AppImage:
   arch: x86_64
   update-information: gh
   sign-key: None
+  file_name: gdctl-gui-x86_64.AppImage

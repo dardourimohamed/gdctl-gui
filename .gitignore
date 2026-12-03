@@ -7,7 +7,7 @@
 /*.buildinfo
 /*.AppImage
 /*.AppImage.zsync
-/AppDir/
+**/AppDir/
 /data/metainfo/*.xml
 /.cargo-home
 /.omp/

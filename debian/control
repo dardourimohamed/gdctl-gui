@@ -4,12 +4,12 @@ Priority: optional
 Maintainer: Mohamed Dardour <dardourimohamed@users.noreply.github.com>
 Build-Depends: debhelper-compat (= 13),
                cargo,
-               rustc (>= 1.77),
+               rustc,
                libgtk-4-dev (>= 4.12),
                libadwaita-1-dev (>= 1.5),
                pkg-config,
-               desktop-file-utils,
-               python3-gi
+               desktop-file-utils
+# The compiler floor is Cargo.toml's rust-version, which cargo itself enforces.
 Standards-Version: 4.7.0
 Rules-Requires-Root: no
 Homepage: https://github.com/dardourimohamed/gdctl-gui
