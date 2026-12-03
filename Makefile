@@ -49,14 +49,23 @@ data/metainfo/$(APP_ID).xml: data/metainfo/$(APP_ID).xml.in Cargo.toml
 dist: $(NAME)-$(VERSION).tar.gz
 
 $(NAME)-$(VERSION).tar.gz: metainfo
-	rm -rf $(NAME)-$(VERSION)
-	git archive --prefix=$(NAME)-$(VERSION)/ --format=tar HEAD | tar -x
+	rm -rf $(NAME)-$(VERSION) $@
+	@if [ -d .git ]; then \
+	  git archive --prefix=$(NAME)-$(VERSION)/ --format=tar HEAD | tar -x; \
+	else \
+	  mkdir -p $(NAME)-$(VERSION); \
+	  tar -cf - --exclude=./target --exclude=./rpmbuild --exclude=./.omp \
+	      --exclude=./$(NAME)-$(VERSION) . | tar -xf - -C $(NAME)-$(VERSION); \
+	fi
 	cp -r data/metainfo $(NAME)-$(VERSION)/data/
 	tar -czf $@ $(NAME)-$(VERSION)
 	rm -rf $(NAME)-$(VERSION)
 
+# _topdir inside the tree: the RPMs land next to the sources, where a container
+# job can find them again.
 rpm: dist
-	rpmbuild --define "_sourcedir $(CURDIR)" -ba packaging/$(NAME).spec
+	rpmbuild --define "_topdir $(CURDIR)/rpmbuild" \
+		--define "_sourcedir $(CURDIR)" -ba packaging/$(NAME).spec
 
 deb: metainfo
 	dpkg-buildpackage -us -uc -b

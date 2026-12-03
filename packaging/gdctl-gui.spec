@@ -2,7 +2,7 @@
 
 Name:           gdctl-gui
 Version:        0.1.0
-Release:        %autorelease
+Release:        1%{?dist}
 Summary:        Display settings for the GNOME compositor, driving gdctl
 License:        GPL-3.0-or-later
 URL:            https://github.com/dardourimohamed/gdctl-gui
@@ -18,13 +18,11 @@ BuildRequires:  desktop-file-utils
 BuildRequires:  libappstream-glib
 BuildRequires:  make
 
-%global description \
-A display manager for the GNOME compositor. Layouts are edited on a canvas and\
-applied with gdctl, the tool that ships with mutter: shared and standalone\
-logical monitors, modes and refresh rates, fractional scaling, rotation, colour\
+%description
+A display manager for the GNOME compositor. Layouts are edited on a canvas and
+applied with gdctl, the tool that ships with mutter: shared and standalone
+logical monitors, modes and refresh rates, fractional scaling, rotation, colour
 modes, leasing and backlight, with the exact command line shown before it runs.
-
-%description %{description}
 
 %prep
 %autosetup -p1
@@ -50,4 +48,6 @@ make install DESTDIR=%{buildroot} PREFIX=%{_prefix}
 %{_datadir}/metainfo/%{app_id}.metainfo.xml
 
 %changelog
-* See the git history; %autorelease keeps the release number automatic.
+* Thu Dec 03 2026 Mohamed Dardour <dardourimohamed@users.noreply.github.com> - 0.1.0-1
+- First release: canvas editing, shared and standalone logical monitors,
+  per-monitor modes, scaling and refresh rates, leasing, backlight, profiles.

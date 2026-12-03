@@ -42,14 +42,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build dependencies
         run: |
-          dnf install -y rpm-build git make rust cargo rustfmt clippy \
+          dnf install -y rpm-build make rust cargo rustfmt clippy \
             gtk4-devel libadwaita-devel pkg-config desktop-file-utils \
             libappstream-glib
       - run: make rpm
       - uses: actions/upload-artifact@v4
         with:
           name: rpm
-          path: ~/rpmbuild/RPMS/**/*.rpm
+          path: rpmbuild/RPMS/**/*.rpm
 
   deb:
     name: Debian package
@@ -63,7 +63,8 @@ jobs:
             build-essential dpkg-dev debhelper cargo rustc pkg-config \
             libgtk-4-dev libadwaita-1-dev desktop-file-utils
       - run: make deb
+      - run: cp ../*.deb .
       - uses: actions/upload-artifact@v4
         with:
           name: deb
-          path: ../*.deb
+          path: '*.deb'

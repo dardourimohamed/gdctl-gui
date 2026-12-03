@@ -16,9 +16,9 @@ export VERSION
 
 make release metainfo
 
-# The recipe assembles the image from this directory, so the files it should
-# carry are put there first.
-APP_DIR=packaging/appimage/AppDir
+# The recipe resolves its AppDir against the working directory, which is the
+# repository root, so the files the image should carry are put there.
+APP_DIR=AppDir
 rm -rf "$APP_DIR" gdctl-gui-*.AppImage
 install -Dm755 target/release/gdctl-gui "$APP_DIR/usr/bin/gdctl-gui"
 install -Dm644 "data/$APP_ID.desktop" \
@@ -29,7 +29,4 @@ install -Dm644 "data/metainfo/$APP_ID.xml" \
     "$APP_DIR/usr/share/metainfo/$APP_ID.metainfo.xml"
 
 appimage-builder --recipe packaging/appimage/AppImageBuilder.yml
-
-# The recipe runs from the recipe directory, so the image lands there too.
-mv packaging/appimage/*.AppImage ./
 ls -l gdctl-gui-*.AppImage
