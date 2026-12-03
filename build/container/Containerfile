@@ -1,0 +1,9 @@
+FROM registry.fedoraproject.org/fedora:44
+
+RUN dnf install -y rust cargo rustfmt clippy gtk4-devel libadwaita-devel pkg-config \
+    git make \
+    && dnf clean all
+
+WORKDIR /work
+ENV CARGO_HOME=/opt/cargo
+RUN mkdir -p /opt/cargo

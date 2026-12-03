@@ -1,0 +1,8 @@
+gdctl-gui (0.1.0-1) unstable; urgency=medium
+
+  * Initial release: layout canvas with snapping, shared and standalone logical
+    monitors, per-monitor modes, refresh rates, colour modes and backlight,
+    fractional scaling, both layout modes, verify and keep-or-revert applying,
+    saved layouts.
+
+ -- Mohamed Dardour <dardourimohamed@users.noreply.github.com>  Thu, 03 Dec 2026 00:00:00 +0000

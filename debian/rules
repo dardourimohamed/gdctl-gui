@@ -1,0 +1,21 @@
+#!/usr/bin/make -f
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+export CARGO_HOME = $(CURDIR)/.cargo-home
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	make metainfo
+	cargo build --release --locked
+
+override_dh_auto_test:
+	cargo test --release --locked
+
+override_dh_auto_install:
+	make install DESTDIR=$(CURDIR)/debian/gdctl-gui PREFIX=/usr
+
+override_dh_auto_clean:
+	cargo clean || true
+	rm -f data/metainfo/*.xml
+	rm -rf .cargo-home

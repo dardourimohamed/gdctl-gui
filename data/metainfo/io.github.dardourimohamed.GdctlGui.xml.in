@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.dardourimohamed.GdctlGui</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <developer_name>Mohamed Dardour</developer_name>
+  <content_rating type="oars-1.1" />
+  <name>Monitor Layouts</name>
+  <summary>Arrange monitors, mirrors, scales and refresh rates</summary>
+  <description>
+    <p>
+      A display manager for the GNOME compositor, driving gdctl: drag logical
+      monitors on a canvas, share one logical monitor between panels or keep
+      them separate, pick modes, refresh rates and fractional scales, and apply
+      the result with the exact command line shown to you.
+    </p>
+  </description>
+  <categories>
+    <category>Settings</category>
+    <category>HardwareSettings</category>
+  </categories>
+  <keywords>
+    <keyword>display</keyword>
+    <keyword>monitor</keyword>
+    <keyword>layout</keyword>
+    <keyword>gdctl</keyword>
+  </keywords>
+  <url type="homepage">https://github.com/dardourimohamed/gdctl-gui</url>
+  <url type="bugtracker">https://github.com/dardourimohamed/gdctl-gui/issues</url>
+  <launchable type="desktop-id">io.github.dardourimohamed.GdctlGui.desktop</launchable>
+  <releases>
+    <release version="@VERSION@" date="@DATE@">
+      <description>
+        <p>Initial release: layout canvas with snapping, shared and standalone
+        logical monitors, per-monitor modes, refresh rates, colour modes and
+        backlight, fractional scaling, both layout modes, verify and
+        keep-or-revert applying, saved layouts.</p>
+      </description>
+    </release>
+  </releases>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+</component>

@@ -1,0 +1,184 @@
+{
+  "serial": 42,
+  "backlight_serial": 0,
+  "layout_mode": "Logical",
+  "supports_layout_mode_change": true,
+  "apply_allowed": true,
+  "session_is_x11": false,
+  "monitors": [
+    {
+      "connector": "eDP-1",
+      "vendor": "SDC",
+      "product": "0x419d",
+      "serial": null,
+      "display_name": "Built-in display",
+      "is_builtin": true,
+      "is_for_lease": false,
+      "color_mode": "Default",
+      "supported_color_modes": ["Default"],
+      "rgb_range": "Auto",
+      "min_refresh": 48,
+      "max_refresh": 120,
+      "backlight": { "min": 0, "max": 100, "value": 55, "active": true },
+      "modes": [
+        {
+          "name": "2880x1800@120.000",
+          "width": 2880,
+          "height": 1800,
+          "refresh": 120.0,
+          "preferred_scale": 1.3333332538604736,
+          "supported_scales": [1.0, 1.3333332538604736, 2.0],
+          "is_current": false,
+          "is_preferred": true,
+          "vrr": false
+        },
+        {
+          "name": "1920x1080@60.000",
+          "width": 1920,
+          "height": 1080,
+          "refresh": 60.0,
+          "preferred_scale": 1.0,
+          "supported_scales": [1.0, 1.25, 1.5, 2.0],
+          "is_current": true,
+          "is_preferred": false,
+          "vrr": false
+        }
+      ]
+    },
+    {
+      "connector": "HDMI-1",
+      "vendor": "MSV",
+      "product": "0x101",
+      "serial": "1",
+      "display_name": "MS Telematica 52",
+      "is_builtin": false,
+      "is_for_lease": false,
+      "color_mode": "Default",
+      "supported_color_modes": ["Default", "Bt2100"],
+      "rgb_range": "Limited",
+      "min_refresh": 48,
+      "max_refresh": 144,
+      "backlight": null,
+      "modes": [
+        {
+          "name": "3840x2160@60.000",
+          "width": 3840,
+          "height": 2160,
+          "refresh": 60.0,
+          "preferred_scale": 2.0,
+          "supported_scales": [1.0, 2.0],
+          "is_current": false,
+          "is_preferred": false,
+          "vrr": false
+        },
+        {
+          "name": "1920x1080@60.000",
+          "width": 1920,
+          "height": 1080,
+          "refresh": 60.0,
+          "preferred_scale": 1.0,
+          "supported_scales": [1.0, 1.25, 1.5, 2.0],
+          "is_current": true,
+          "is_preferred": true,
+          "vrr": false
+        },
+        {
+          "name": "1920x1080@144.000+vrr",
+          "width": 1920,
+          "height": 1080,
+          "refresh": 144.0,
+          "preferred_scale": 1.0,
+          "supported_scales": [1.0, 1.25, 1.5, 2.0],
+          "is_current": false,
+          "is_preferred": false,
+          "vrr": true
+        }
+      ]
+    },
+    {
+      "connector": "DP-1",
+      "vendor": "DEL",
+      "product": "0x425C",
+      "serial": "7H4GYJ2",
+      "display_name": "DELL U2720Q",
+      "is_builtin": false,
+      "is_for_lease": false,
+      "color_mode": "Default",
+      "supported_color_modes": ["Default"],
+      "rgb_range": "Auto",
+      "min_refresh": null,
+      "max_refresh": null,
+      "backlight": null,
+      "modes": [
+        {
+          "name": "2560x1440@59.951",
+          "width": 2560,
+          "height": 1440,
+          "refresh": 59.951,
+          "preferred_scale": 1.0,
+          "supported_scales": [1.0, 1.25, 1.5],
+          "is_current": true,
+          "is_preferred": true,
+          "vrr": false
+        },
+        {
+          "name": "1920x1080@60.000",
+          "width": 1920,
+          "height": 1080,
+          "refresh": 60.0,
+          "preferred_scale": 1.0,
+          "supported_scales": [1.0, 1.25, 1.5],
+          "is_current": false,
+          "is_preferred": false,
+          "vrr": false
+        }
+      ]
+    },
+    {
+      "connector": "DP-2",
+      "vendor": "ACME",
+      "product": "0x0001",
+      "serial": null,
+      "display_name": "",
+      "is_builtin": false,
+      "is_for_lease": false,
+      "color_mode": "Default",
+      "supported_color_modes": ["Default"],
+      "rgb_range": "Auto",
+      "min_refresh": null,
+      "max_refresh": null,
+      "backlight": null,
+      "modes": [
+        {
+          "name": "1920x1080@60.000",
+          "width": 1920,
+          "height": 1080,
+          "refresh": 60.0,
+          "preferred_scale": 1.0,
+          "supported_scales": [1.0],
+          "is_current": false,
+          "is_preferred": false,
+          "vrr": false
+        }
+      ]
+    }
+  ],
+  "logical_monitors": [
+    {
+      "connectors": ["eDP-1", "HDMI-1"],
+      "x": 0,
+      "y": 0,
+      "scale": 1.0,
+      "transform": "Normal",
+      "is_primary": true
+    },
+    {
+      "connectors": ["DP-1"],
+      "x": 1920,
+      "y": 0,
+      "scale": 1.0,
+      "transform": "Normal",
+      "is_primary": false
+    }
+  ]
+}

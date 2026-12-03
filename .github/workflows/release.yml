@@ -1,0 +1,94 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  source:
+    name: Source tarball
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends make
+      - run: make dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source
+          path: gdctl-gui-*.tar.gz
+
+  rpm:
+    name: RPM
+    runs-on: ubuntu-24.04
+    container:
+      image: fedora:44
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          dnf install -y rpm-build git make rust cargo gtk4-devel \
+            libadwaita-devel pkg-config desktop-file-utils libappstream-glib \
+            python3-gi
+      - run: make rpm
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rpm
+          path: ~/rpmbuild/RPMS/**/*.rpm
+
+  deb:
+    name: Debian package
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential dpkg-dev debhelper cargo rustc pkg-config \
+            libgtk-4-dev libadwaita-1-dev desktop-file-utils python3-gi
+      - run: make deb
+      - run: cp ../*.deb .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deb
+          path: '*.deb'
+
+  appimage:
+    name: AppImage
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential pkg-config libgtk-4-dev libadwaita-1-dev \
+            desktop-file-utils python3-pip python3-setuptools
+          sudo pip install --break-system-packages appimage-builder
+      - run: make appimage
+      - uses: actions/upload-artifact@v4
+        with:
+          name: appimage
+          path: '*.AppImage'
+
+  publish:
+    name: Publish
+    needs: [source, rpm, deb, appimage]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+      - run: sha256sum gdctl-gui-* > SHA256SUMS
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            gdctl-gui-*.tar.gz
+            gdctl-gui-*.rpm
+            gdctl-gui_*.deb
+            gdctl-gui-*.AppImage
+            SHA256SUMS
+          generate_release_notes: true

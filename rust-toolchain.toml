@@ -1,0 +1,5 @@
+# The gate is the stable toolchain plus these components; distributions can
+# substitute their own rustfmt and clippy.
+[toolchain]
+channel = "stable"
+components = ["rustfmt", "clippy"]

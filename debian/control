@@ -1,0 +1,30 @@
+Source: gdctl-gui
+Section: gnome
+Priority: optional
+Maintainer: Mohamed Dardour <dardourimohamed@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13),
+               cargo,
+               rustc (>= 1.77),
+               libgtk-4-dev (>= 4.12),
+               libadwaita-1-dev (>= 1.5),
+               pkg-config,
+               desktop-file-utils,
+               python3-gi
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://github.com/dardourimohamed/gdctl-gui
+Vcs-Browser: https://github.com/dardourimohamed/gdctl-gui
+Vcs-Git: https://github.com/dardourimohamed/gdctl-gui.git
+
+Package: gdctl-gui
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: mutter (>= 51)
+Description: display settings for the GNOME compositor, driving gdctl
+ A display manager for the GNOME compositor. Layouts are edited on a canvas and
+ applied with gdctl, the tool that ships with mutter: shared and standalone
+ logical monitors, modes and refresh rates, fractional scaling, rotation, colour
+ modes, leasing and backlight, with the exact command line shown before it runs.
+ .
+ The package provides the graphical front end; the compositor supplies gdctl
+ itself.

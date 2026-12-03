@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Monitor Layouts
+GenericName=Display settings
+Comment=Arrange monitors, mirrors, scales and refresh rates
+Exec=gdctl-gui
+Icon=io.github.dardourimohamed.GdctlGui
+Terminal=false
+Categories=GNOME;GTK;Settings;DesktopSettings;HardwareSettings;
+Keywords=display;monitor;screen;layout;resolution;scale;refresh;mirroring;gdctl;mutter;
+StartupNotify=true
+X-GNOME-UsesNotifications=false

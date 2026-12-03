@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  gate:
+    name: Format, lint, test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Development packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libgtk-4-dev libadwaita-1-dev pkg-config desktop-file-utils \
+            appstream
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --all-targets --all-features -- -D warnings
+      - name: Metadata
+        run: |
+          make metainfo
+          desktop-file-validate data/io.github.dardourimohamed.GdctlGui.desktop
+          appstreamcli validate --no-net \
+            data/metainfo/io.github.dardourimohamed.GdctlGui.xml
+      - run: cargo test --locked
+
+  rpm:
+    name: RPM
+    runs-on: ubuntu-24.04
+    container:
+      image: fedora:44
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build dependencies
+        run: |
+          dnf install -y rpm-build git make rust cargo rustfmt clippy \
+            gtk4-devel libadwaita-devel pkg-config desktop-file-utils \
+            libappstream-glib
+      - run: make rpm
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rpm
+          path: ~/rpmbuild/RPMS/**/*.rpm
+
+  deb:
+    name: Debian package
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential dpkg-dev debhelper cargo rustc pkg-config \
+            libgtk-4-dev libadwaita-1-dev desktop-file-utils
+      - run: make deb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deb
+          path: ../*.deb

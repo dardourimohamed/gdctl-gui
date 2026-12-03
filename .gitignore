@@ -1,0 +1,13 @@
+/target
+/rpmbuild/
+/*.rpm
+/*.src.rpm
+/*.deb
+/*.changes
+/*.buildinfo
+/*.AppImage
+/*.AppImage.zsync
+/AppDir/
+/data/metainfo/*.xml
+/.cargo-home
+/.omp/
