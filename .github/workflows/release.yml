@@ -32,7 +32,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           dnf install -y rpm-build git make rust cargo gtk4-devel \
-            libadwaita-devel pkg-config desktop-file-utils libappstream-glib
+            libadwaita-devel pkg-config desktop-file-utils appstream
       - run: make rpm
       - uses: actions/upload-artifact@v4
         with:

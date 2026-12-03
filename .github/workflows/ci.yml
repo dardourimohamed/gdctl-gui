@@ -44,7 +44,7 @@ jobs:
         run: |
           dnf install -y rpm-build make rust cargo rustfmt clippy \
             gtk4-devel libadwaita-devel pkg-config desktop-file-utils \
-            libappstream-glib
+            appstream
       - run: make rpm
       - uses: actions/upload-artifact@v4
         with:

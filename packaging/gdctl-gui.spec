@@ -15,7 +15,7 @@ BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(gtk4) >= 4.12
 BuildRequires:  pkgconfig(libadwaita-1) >= 1.5
 BuildRequires:  desktop-file-utils
-BuildRequires:  libappstream-glib
+BuildRequires:  appstream
 BuildRequires:  make
 
 %description
@@ -34,7 +34,7 @@ cargo build --release --locked
 %check
 cargo test --release --locked
 desktop-file-validate data/%{app_id}.desktop
-appstream-util validate-relax --nonet data/metainfo/%{app_id}.xml
+appstreamcli validate --no-net data/metainfo/%{app_id}.xml
 
 %install
 make install DESTDIR=%{buildroot} PREFIX=%{_prefix}
